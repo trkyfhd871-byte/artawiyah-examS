@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>الاستعلام عن جدول الاختبارات – الكلية التقنية بالأرطاوية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@400;600;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--g:#183D23;--g2:#133913;--ink:#24372A;--l1:#EDF2ED;--l2:#F4F7F4;--gray:#BFBFBF;--blue:#000096;--red:#c62828}
+*{box-sizing:border-box}
+body{margin:0;background:#e9eeea;color:var(--ink);font-family:"Noto Naskh Arabic","Noto Kufi Arabic",Tahoma,sans-serif}
+.ui{max-width:820px;margin:0 auto;padding:22px 14px 8px}
+.ui header{text-align:center;margin-bottom:16px}
+.ui header img{width:64px}
+.ui h1{font-family:"Noto Kufi Arabic",sans-serif;font-size:1.35rem;margin:6px 0 2px;color:var(--g)}
+.ui header p{margin:0;color:#5b6b60;font-size:.92rem}
+form{display:flex;gap:8px;background:#fff;padding:10px;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+input{flex:1;min-width:0;font-size:1.15rem;padding:12px 14px;border:1px solid #d5ddd7;border-radius:10px;letter-spacing:2px;text-align:center;direction:ltr;font-family:inherit}
+input:focus{outline:2px solid var(--g);border-color:transparent}
+.btn{font-family:"Noto Kufi Arabic",sans-serif;font-size:.95rem;padding:0 18px;border:0;border-radius:10px;background:var(--g);color:#fff;font-weight:600;cursor:pointer}
+.btn:disabled{opacity:.6}
+.msg{margin-top:14px;padding:13px;border-radius:12px;background:#fff;text-align:center;color:#5b6b60}
+.msg.err{color:#b4531a}
+.msg.tom{background:var(--l1);color:var(--g);border:1px solid #c9d8cc;font-weight:600;text-align:right}
+.msg.tom b{display:block;margin-bottom:4px}
+.actions{display:flex;justify-content:center;margin:14px 0 4px}
+.actions .btn{padding:11px 26px}
+#docwrap{margin:8px auto 30px;width:100%;max-width:794px;overflow:hidden}
+#docwrap .scaler{transform-origin:top right}
+
+/* ===== الورقة الرسمية ===== */
+.doc{width:794px;min-height:1123px;background:#fff;position:relative;box-shadow:0 2px 10px rgba(0,0,0,.12);padding:0 0 70px;font-family:"Noto Naskh Arabic",Tahoma,sans-serif;color:var(--ink)}
+.hd{display:flex;align-items:stretch;justify-content:space-between;padding:22px 14px 8px 14px;height:128px}
+.hd .ar{text-align:center;width:250px;font-size:13.5px;line-height:1.6;padding-top:0}
+.hd .ar .s{font-size:12px}
+.hd .ar .b{color:var(--blue);font-size:12.5px}
+.hd .logo{width:92px;align-self:center}
+.hd .en{display:flex;align-items:stretch;gap:10px;width:290px}
+.hd .en .bar{width:34px;background:var(--g2)}
+.hd .en .t{font-family:"Times New Roman",serif;padding-top:6px;text-align:center;direction:ltr;flex:1}
+.hd .en .t .k{font-weight:700;font-size:15px;letter-spacing:.3px}
+.hd .en .t .c{font-family:Arial,sans-serif;font-weight:700;font-size:11.5px;margin-top:12px}
+.gbar{background:var(--gray);display:flex;justify-content:space-between;margin:0 14px;padding:3px 14px;font-weight:700;font-size:13px}
+.gbar span{min-width:160px}
+.title{font-family:"Noto Kufi Arabic",sans-serif;text-align:center;color:var(--g);font-size:25px;font-weight:700;margin:50px 0 22px}
+table{border-collapse:collapse}
+.info{width:610px;margin:0 auto}
+.info td{border:1px solid #c8cfc9;height:36px;padding:2px 12px;font-size:15px}
+.info td.l{background:var(--l1);color:var(--g);font-weight:700;width:126px;font-family:"Noto Kufi Arabic",sans-serif;font-size:14px}
+.info td.v{font-weight:600}
+.sch{width:610px;margin:36px auto 0}
+.sch th{background:var(--g);color:#fff;font-family:"Noto Kufi Arabic",sans-serif;font-weight:600;font-size:14px;padding:8px 6px;border:1px solid var(--g);line-height:1.4}
+.sch th small{display:block;font-weight:400;font-size:11px;opacity:.9}
+.sch td{border:1px solid #c8cfc9;padding:7px 8px;text-align:center;vertical-align:middle;font-size:13.5px;height:44px}
+.sch tr:nth-child(even) td{background:var(--l2)}
+.sch td.day{width:108px;font-weight:700;line-height:1.45}
+.sch td.day small{display:block;font-weight:400;font-size:11.5px;color:#55645a}
+.ex{line-height:1.45}
+.ex+.ex{border-top:1px dashed #c8cfc9;margin-top:5px;padding-top:5px}
+.ex .n{font-weight:700}
+.ex .m{font-size:11.5px;color:#55645a}
+.ex.dep .n{color:var(--red)}
+.ex .dp{display:inline-block;margin-top:3px;border:1px solid #e0a0a0;background:#fdecec;color:var(--red);border-radius:6px;padding:0 8px;font-weight:700;font-size:11.5px}
+.sch tr.tom td{box-shadow:inset 0 0 0 2px #2e7d32}
+.foot{display:flex;justify-content:space-between;align-items:flex-start;width:610px;margin:10px auto 0}
+.foot .tot{font-family:"Noto Kufi Arabic",sans-serif;color:var(--g);font-weight:700;font-size:14px;padding-top:6px}
+.foot .stamp{width:150px;margin-left:120px;opacity:.95}
+.note{width:610px;margin:14px auto 0;font-size:11.5px;color:#55645a}
+.pfoot{position:absolute;bottom:22px;left:22px;right:22px;display:flex;height:24px}
+.pfoot .w{background:var(--g2);color:#fff;font-family:Arial,sans-serif;font-size:13px;padding:2px 14px;direction:ltr}
+.pfoot .r{flex:1;background:var(--gray)}
+.pfoot{flex-direction:row-reverse}
+
+@media print{
+  @page{size:A4;margin:0}
+  body{background:#fff}
+  .ui,.noprint{display:none!important}
+  #docwrap{margin:0;max-width:none;overflow:visible}
+  #docwrap .scaler{transform:none!important;height:auto!important}
+  .doc{box-shadow:none;width:210mm;min-height:297mm}
+  .sch tr.tom td{box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+</head>
+<body>
+<div class="ui">
+  <header>
+    <img src="logo.webp" alt="شعار المؤسسة العامة للتدريب التقني والمهني">
+    <h1>الاستعلام عن جدول الاختبارات النهائية</h1>
+    <p>الكلية التقنية بالأرطاوية · الفصل التدريبي الأول 1448هـ</p>
+  </header>
+  <form id="f">
+    <input id="tid" inputmode="numeric" maxlength="9" placeholder="الرقم التدريبي" autocomplete="off" required>
+    <button class="btn" id="b">عرض</button>
+  </form>
+  <div id="out"></div>
+  <div class="actions" id="act" hidden><button class="btn" onclick="window.print()">🖨️ طباعة الجدول</button></div>
+</div>
+<div id="docwrap" hidden><div class="scaler" id="scaler"><div class="doc" id="doc"></div></div></div>
+
+<script>
+const API="https://dqvsnqajtgxfpdelnvvp.supabase.co/rest/v1/rpc/";
+const KEY="sb_publishable_2oVYg-37MbJCaSE_HQkyUg_i_VwpPdY";
+const $=id=>document.getElementById(id);
+const out=$('out'),inp=$('tid'),btn=$('b'),wrap=$('docwrap'),doc=$('doc'),act=$('act'),scaler=$('scaler');
+const toEn=s=>String(s).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const riyadh=(add=0)=>new Date(Date.now()+add*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'});
+const t12=t=>{let[h,m]=t.split(':').map(Number);const p=h<12?'ص':'م';h=h%12||12;return `${h}:${String(m).padStart(2,'0')} ${p}`};
+const hijriToday=()=>{try{return new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura-nu-latn',{day:'2-digit',month:'2-digit',year:'numeric',timeZone:'Asia/Riyadh'}).format(new Date()).replace(/\s*هـ/,'')+'هـ'}catch(e){return ''}};
+const call=(fn,id)=>fetch(API+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({p_trainee_id:id})}).then(r=>{if(!r.ok)throw 0;return r.json()});
+
+function fit(){
+  if(wrap.hidden)return;
+  const w=wrap.clientWidth,s=Math.min(1,w/794);
+  scaler.style.transform=`scale(${s})`;
+  scaler.style.height=(doc.offsetHeight*s)+'px';
+  scaler.style.width='794px';
+}
+addEventListener('resize',fit);
+
+function exHTML(e){
+  const dep=e.status==='حرمان';
+  return `<div class="ex${dep?' dep':''}"><div class="n">${esc(e.course_name)}</div><div class="m">${esc(e.course_code)} · ${esc(e.location)}</div>${dep?'<span class="dp">محروم – لا يحق له دخول الاختبار</span>':''}</div>`;
+}
+
+function render(id,info,rows){
+  const tom=riyadh(1);
+  const days=[];const map={};
+  rows.forEach(e=>{if(!map[e.exam_date]){map[e.exam_date]={d:e,p1:[],p2:[]};days.push(map[e.exam_date])}(e.start_time<'09:30'?map[e.exam_date].p1:map[e.exam_date].p2).push(e)});
+  const body=days.length?days.map(x=>`<tr class="${x.d.exam_date===tom?'tom':''}"><td class="day">${esc(x.d.day_name)}<small>${esc(x.d.hijri_date)}هـ</small><small>${esc(x.d.exam_date)}</small></td><td>${x.p1.map(exHTML).join('')}</td><td>${x.p2.map(exHTML).join('')}</td></tr>`).join('')
+    :`<tr><td colspan="3">لا توجد اختبارات نهائية مسجلة</td></tr>`;
+  doc.innerHTML=`
+  <div class="hd">
+    <div class="ar"><div>المملكة العربية السعودية</div><div>المؤسسة العامة للتدريب التقني والمهني</div><div class="s">الكلية التقنية بالأرطاوية</div><div class="b">وكالة الكلية لشؤون المتدربين</div></div>
+    <img class="logo" src="logo.webp" alt="">
+    <div class="en"><div class="t"><div class="k">KINGDOM OF SAUDI ARABIA</div><div class="c">Technical and Vocational Training Corporation</div></div><div class="bar"></div></div>
+  </div>
+  <div class="gbar"><span>الرقم :</span><span>التاريخ : <bdi>${esc(hijriToday())}</bdi></span><span style="text-align:left">المشفوعات :</span></div>
+  <div class="title">جدول اختبارات المتدرب</div>
+  <table class="info">
+    <tr><td class="l">اسم المتدرب</td><td class="v">${esc(info?.name||'')}</td></tr>
+    <tr><td class="l">الرقم التدريبي</td><td class="v">${esc(id)}</td></tr>
+    <tr><td class="l">التخصص</td><td class="v">${esc(info?.program||'')}</td></tr>
+  </table>
+  <table class="sch">
+    <thead><tr><th>اليوم والتاريخ</th><th>الفترة الأولى<small>من 8:00 ص إلى 9:30 ص</small></th><th>الفترة الثانية<small>من 10:00 ص إلى 11:30 ص</small></th></tr></thead>
+    <tbody>${body}</tbody>
+  </table>
+  <div class="foot"><div class="tot">إجمالي المقررات: ${rows.length}</div><img class="stamp" src="stamp.webp" alt="الختم"></div>
+  <div class="note">• الحضور قبل موعد الاختبار بـ 10 دقائق، ولا يمكن دخول الاختبار بدون بطاقة الهوية الوطنية. • يمنع إحضار الجوال والساعة الذكية لقاعة الاختبار.</div>
+  <div class="pfoot"><div class="w">www.tvtc.gov.sa</div><div class="r"></div></div>`;
+  wrap.hidden=false;act.hidden=!rows.length&&!info;
+  requestAnimationFrame(fit);
+  // تنبيه اختبار بكرة (على الشاشة فقط)
+  const t=rows.filter(e=>e.exam_date===tom);
+  out.innerHTML=t.length?`<div class="msg tom"><b>اختبارك بكرة:</b>${t.map(e=>`${esc(e.course_name)} — ${t12(e.start_time)} — ${esc(e.location)}${e.status==='حرمان'?' <span style="color:#c62828">(محروم)</span>':''}`).join('<br>')}</div>`:'';
+}
+
+inp.addEventListener('input',()=>{inp.value=toEn(inp.value).replace(/\D/g,'').slice(0,9)});
+$('f').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  const id=inp.value.trim();
+  wrap.hidden=true;act.hidden=true;
+  if(!/^\d{9}$/.test(id)){out.innerHTML='<div class="msg err">الرقم التدريبي لازم يكون 9 أرقام</div>';return}
+  btn.disabled=true;out.innerHTML='<div class="msg">جاري البحث…</div>';
+  try{
+    const [info,rows]=await Promise.all([call('get_trainee_info',id),call('get_trainee_exams',id)]);
+    if(!info.length&&!rows.length){out.innerHTML='<div class="msg">ما لقينا هذا الرقم. تأكد من الرقم أو راجع القسم.</div>';return}
+    render(id,info[0],rows);
+  }catch(e){out.innerHTML='<div class="msg err">صار خطأ في الاتصال، حاول مرة ثانية</div>'}
+  finally{btn.disabled=false}
+});
+</script>
+</body>
+</html>
